@@ -1,75 +1,236 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Foreign language</title>
-    <link rel="stylesheet" href="css/estilos.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foreign Language · Academia de idiomas</title>
+<meta name="claude:search" content="Sitio animado de una academia de idiomas con 12 idiomas. Tiene globos de saludo flotantes que siguen al mouse, un chat que muestra frases en cada idioma, un buscador de cursos, modo claro y oscuro y un formulario de contacto. Muy colorido y juguetón.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ece7ff;--alt:#dcd3ff;--card:#fff;--ink:#1a1240;--mute:#51487d;--line:#c3b8f2;--v:#5b3df5;--sun:#ffd23f;--r:18px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#130f2e;--alt:#1b1546;--card:#221a57;--ink:#f1edff;--mute:#b6acea;--line:#3a2f7d;--v:#8d78ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#130f2e;--alt:#1b1546;--card:#221a57;--ink:#f1edff;--mute:#b6acea;--line:#3a2f7d;--v:#8d78ff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.glow{position:fixed;left:0;top:0;width:34rem;height:34rem;margin:-17rem 0 0 -17rem;border-radius:50%;background:radial-gradient(circle,#ff6b9d55,#5b3df522 50%,transparent 70%);pointer-events:none;z-index:0;will-change:transform}
+header,main,footer{position:relative;z-index:1}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem;padding:.8rem clamp(1rem,5vw,4rem);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
+.brand{font-weight:800;font-size:1.25rem;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:1.5rem}nav a{text-decoration:none;font-weight:600;color:var(--mute)}nav a:hover{color:var(--v)}
+.icon{border:2px solid var(--ink);background:var(--card);color:var(--ink);width:2.4rem;height:2.4rem;border-radius:50%;font-size:1.1rem;cursor:pointer}.burger{display:none}
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;max-width:76rem;margin:auto;padding:clamp(2rem,6vw,4.5rem) clamp(1rem,5vw,4rem) 3rem}
+h1{font-size:clamp(3.4rem,10vw,8rem);line-height:.88;letter-spacing:-.04em;margin:0 0 1.2rem;font-weight:800}
+h1 .w{display:block}
+h1 .l{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*55ms)}
+h1 .w:last-child{color:var(--v)}
+@keyframes rise{from{transform:translateY(110%) rotate(8deg);opacity:0}}
+.lead{max-width:34ch;color:var(--mute);font-size:1.2rem;margin:0 0 1.6rem}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:0}
+.btn{display:inline-block;background:var(--v);color:#fff;padding:.8rem 1.5rem;border-radius:99px;font:600 1rem "Instrument Sans",sans-serif;text-decoration:none;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.stage{position:relative;height:clamp(24rem,44vw,35rem)}
+.p{position:absolute;transition:transform .25s ease-out}
+.bub{border:2px solid var(--ink);background:var(--c);color:#fff;font:800 calc(1.2rem*var(--s)) "Bricolage Grotesque",sans-serif;padding:.5rem 1rem;border-radius:1.4rem 1.4rem 1.4rem .3rem;cursor:pointer;box-shadow:4px 4px 0 var(--ink);animation:float 5s ease-in-out infinite var(--d);white-space:nowrap}
+.bub:hover{background:var(--sun);color:#1a1240}
+@keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
 
+.marq{overflow:hidden;background:var(--ink);color:var(--bg);transform:rotate(-1.5deg);margin:1rem -2rem;padding:.8rem 0;border-block:3px solid var(--sun)}
+.track{display:flex;width:max-content;animation:scroll 32s linear infinite}
+.track span{font:800 1.6rem "Bricolage Grotesque",sans-serif;padding:0 1.4rem;white-space:nowrap}.track span:nth-child(even){color:var(--sun)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.block{padding:5rem clamp(1rem,5vw,4rem)}.block>*{max-width:72rem;margin-inline:auto}.alt{background:var(--alt)}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 1.5rem;letter-spacing:-.03em;line-height:1}
+.rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1.2)}.rv.in{opacity:1;transform:none}
+
+.chat{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);padding:1.2rem;max-width:42rem!important}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.chip{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:.25rem .8rem;border-radius:99px;font:600 .9rem "Instrument Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sun);color:#1a1240}
+.msgs{min-height:11rem;display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
+.m{background:var(--c,var(--v));color:#fff;padding:.6rem 1rem;border-radius:1.2rem 1.2rem 1.2rem .3rem;font:800 1.4rem "Bricolage Grotesque",sans-serif;animation:pop .4s cubic-bezier(.2,.9,.3,1.5)}
+.m small{display:block;font:500 .85rem "Instrument Sans",sans-serif;opacity:.9}
+.dots{display:flex;gap:.3rem;padding:.8rem 1rem;background:var(--alt);border-radius:1.2rem 1.2rem 1.2rem .3rem}
+.dots i{width:.5rem;height:.5rem;border-radius:50%;background:var(--mute);animation:bounce 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-6px)}}@keyframes pop{from{transform:scale(.5);opacity:0}}
+.chat .btn{margin-top:1rem}
+
+.filters{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-bottom:1rem}
+label{display:flex;flex-direction:column;gap:.3rem;font-weight:600;font-size:.95rem}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:.6rem .8rem;min-width:11rem}
+.count{color:var(--mute);margin:0 auto 1rem}
+.results{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1.2rem}
+.results li{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:1.2rem;box-shadow:5px 5px 0 var(--c);animation:pop .35s both;transition:transform .2s}
+.results li:hover{transform:translate(-3px,-3px) rotate(-1deg)}
+.results h3{margin:0;font-size:1.5rem}.results p{margin:0;color:var(--mute);font-size:.95rem}
+.tag{display:inline-block;margin-top:.7rem;font-size:.85rem;font-weight:700;padding:.1rem .7rem;border-radius:99px;background:var(--c);color:#fff}
+.empty{text-align:center;padding:2rem}
+
+.about{font-size:1.35rem;max-width:46rem;margin-bottom:2.5rem}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}
+.benefits div{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:1.3rem;transition:transform .25s}
+.benefits div:hover{transform:rotate(-2.5deg) scale(1.04);background:var(--sun);color:#1a1240}
+.benefits div:hover dd{color:#1a1240}
+.benefits b{font-size:2.2rem;display:block;line-height:1}
+dt{font:800 1.3rem "Bricolage Grotesque",sans-serif;margin-top:.5rem}dd{margin:.3rem 0 0;color:var(--mute)}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:44rem!important}
+.contact input,.contact select,.contact textarea{width:100%}.wide{grid-column:1/-1}
+input:user-invalid,select:user-invalid{border-color:#e03131}
+.formmsg{margin:0;min-height:1.4em}.formmsg.err{color:#e03131}.formmsg.ok{color:var(--v);font-weight:700}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:2rem clamp(1rem,5vw,4rem);color:var(--mute)}.foot p{margin:0}
+
+@media(max-width:800px){.hero{grid-template-columns:1fr}.stage{height:22rem}.burger{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg)}nav.open{display:flex}nav a{padding:1rem clamp(1rem,5vw,4rem)}.contact{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.glow{display:none}}
+</style>
 </head>
-<body class="container">
-        <header class="header">
-            <a href="#" class="logo">Foreign Language</a>
-            <img class="logo1" src="https://icongr.am/entypo/graduation-cap.svg?size=47&color=currentColor" alt="logo1">
-            <nav>
-                <ul id="menu">
-                    <li><a class="A1" href="index.html">Home</a></li>
-                    <li><a class="A1" href="nosotros.html">Nosotros</a></li>
-                    <li><a class="A1" href="cursos.html">Cursos</a></li>
-                    <li><a class="A1" href="beneficios.html">Beneficios</a></li>
-                    <li><a class="A1" href="contacto.html">Contacto</a></li>
-                    
-                </ul>
-            </nav>
-        </header>
-        <div class="hero">
-            <img class="clickk" src="https://icongr.am/clarity/cursor-hand-click.svg?size=44&color=2c8dc9" alt="clickk">
-            <h1 id="titulo1">Aprendizaje de idiomas</h1>
-            <button class="b1">
-                <img src="https://icongr.am/feather/chevrons-down.svg?size=51&color=0f5885" alt="bajar">
-            </button>
-        </div>
-        <div class="text-1">
-            <div class="INGLES">INGLES</div>
-            <div class="ESPAÑOL">ESPAÑOL</div>
-            <div class="PORTUGÚES">PORTUGÚES</div>
-            <div class="FRANCÉS">FRANCÉS</div>
-            <div class="ITALIANO">ITALIANO</div>
-            <div class="RUSO">RUSO</div>
-            <div class="CHINO">CHINO</div>
-            <div class="LATÍN">LATÍN</div>
-            <div class="ALEMÁN">ALEMÁN</div>
-            <div class="COREANO">COREANO</div>
-            <div class="HEBREO">HEBREO</div>
-            <div class="ÁRABE">ÁRABE</div>
-        </div>
-        <div class="text-2">
-            <h1 class="parrafo2">Estudiar idiomas</h1>
-            <p class="parrafo2">una opción que abre puertas a carreras y profesiones</p>
-        </div>
-        <div class="imagen"></div>
-        <div class="imagen2"></div>
-        <div class="text-3">
-            <h1 class="parrafo3">Expande tus conocimientos</h1>
-            <p class="parrafo3">profundiza y accede a mas información</p>
-        </div>
-        <footer class="footer">
-            <ul>
-                <li><a href=""><img class="efect" src="https://icongr.am/entypo/mail-with-circle.svg?size=55&color=16579c" alt=""></a></li>
-                <li><a href=""><img class="efect" src="https://icongr.am/entypo/instagram-with-circle.svg?size=55&color=16579c" alt=""></a></li>
-                <li><a href=""><img class="efect" src="https://icongr.am/entypo/twitter-with-circle.svg?size=55&color=16579c" alt=""></a></li>
-            </ul>
-            <p><small>▶️Inscríbete ahora◀️</small></p>
-        </footer>
-        <a href="#" class="subir">
-            <i class="fas fa-angle-up"></i> 
+<body>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#inicio">Foreign Language 🌐</a>
+  <nav id="nav" aria-label="Principal"><a href="#practica">Practicá</a><a href="#cursos">Cursos</a><a href="#beneficios">Beneficios</a><a href="#contacto">Contacto</a></nav>
+  <button id="theme" class="icon" aria-label="Cambiar tema claro u oscuro">◐</button>
+  <button id="burger" class="icon burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+</header>
+<main>
+<section id="inicio" class="hero">
+  <div>
+    <h1 aria-label="Hablá el mundo."><span class="w" data-split>Hablá</span><span class="w" data-split>el mundo.</span></h1>
+    <p class="lead">Doce idiomas, grupos chicos y clases donde se habla desde el primer día.</p>
+    <p class="actions"><a class="btn" href="#practica">Probá un idioma</a><a class="btn ghost" href="#cursos">Ver cursos</a></p>
+  </div>
+  <div class="stage" id="stage" role="group" aria-label="Saludos en 12 idiomas: tocá uno para practicar"></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section id="practica" class="block">
+  <h2 class="rv">Practicá ahora mismo</h2>
+  <div class="chat rv">
+    <div class="chips" id="chips" role="group" aria-label="Elegir idioma"></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <button class="btn" id="seeCourses">Ver cursos de este idioma</button>
+  </div>
+</section>
+
+<section id="cursos" class="block alt">
+  <h2 class="rv">Encontrá tu curso</h2>
+  <form class="filters rv" id="filters" aria-label="Filtros de cursos">
+    <label>Idioma<select id="fIdioma"><option value="">Todos</option></select></label>
+    <label>Nivel<select id="fNivel"><option value="">Todos</option></select></label>
+    <label>Modalidad<select id="fModalidad"><option value="">Todas</option><option>Presencial</option><option>Online</option></select></label>
+    <button type="reset" class="btn ghost">Limpiar</button>
+  </form>
+  <p id="count" class="count" aria-live="polite"></p>
+  <ul id="results" class="results"></ul>
+  <div id="empty" class="empty" hidden><p>No hay cursos con esa combinación.</p><button class="btn" id="clear">Ver todos</button></div>
+</section>
+
+<section id="beneficios" class="block">
+  <h2 class="rv">Quiénes somos y qué te llevás</h2>
+  <p class="about rv">Somos una comunidad educativa que forma a jóvenes y adultos para abrir el mundo a través de la educación: estudios académicos, viajes educativos e intercambio cultural.</p>
+  <dl class="benefits">
+    <div class="rv"><b>✈️</b><dt>Viajes</dt><dd>Resolvés el día a día en otro país, desde pedir un café hasta tomar un tren.</dd></div>
+    <div class="rv"><b>💼</b><dt>Pasantías laborales</dt><dd>Un segundo idioma abre ofertas que hoy no ves.</dd></div>
+    <div class="rv"><b>🎓</b><dt>Becas</dt><dd>Te preparamos para exámenes internacionales e intercambios.</dd></div>
+    <div class="rv"><b>💬</b><dt>Relaciones</dt><dd>Conversás con gente de otras culturas y hacés amigos.</dd></div>
+    <div class="rv"><b>🌱</b><dt>Desarrollo personal</dt><dd>Hablar en voz alta te da seguridad también afuera del aula.</dd></div>
+    <div class="rv"><b>🧠</b><dt>Habilidades</dt><dd>Mejorás la memoria, la escucha y cómo explicás lo que pensás.</dd></div>
+  </dl>
+</section>
+
+<section id="contacto" class="block alt">
+  <h2 class="rv">Escribinos</h2>
+  <form id="contactForm" class="contact rv" novalidate>
+    <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
+    <label>Apellido<input name="apellido" autocomplete="family-name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label>
+    <label class="wide">Idioma que te interesa<select name="idioma" id="cIdioma" required><option value="">Elegí uno</option></select></label>
+    <label class="wide">Tu pregunta<textarea name="mensaje" rows="4"></textarea></label>
+    <p id="formMsg" class="formmsg wide" role="status"></p>
+    <button class="btn wide" type="submit">Enviar consulta</button>
+  </form>
+</section>
+</main>
+<footer class="foot"><p>© <span id="year"></span> Foreign Language · Sitio de práctica</p><p>Diseñado y programado por Ivana Rogozinski · <a href="https://github.com/ivanarogozinski" target="_blank" rel="noopener">GitHub</a></p></footer>
+<script>
+const ID=[
+{n:'Español',g:'Hola',p:'¿Cómo andás?',t:'¿Cómo estás?',c:'#e8473a'},
+{n:'Inglés',g:'Hello',p:'How are you?',t:'¿Cómo estás?',c:'#5b3df5'},
+{n:'Portugués',g:'Olá',p:'Como você está?',t:'¿Cómo estás?',c:'#0e8f69'},
+{n:'Francés',g:'Bonjour',p:'Comment ça va ?',t:'¿Cómo estás?',c:'#2f6bff'},
+{n:'Italiano',g:'Ciao',p:'Come stai?',t:'¿Cómo estás?',c:'#d6336c'},
+{n:'Ruso',g:'Привет',p:'Как дела?',t:'¿Cómo estás?',c:'#8e44ad'},
+{n:'Chino',g:'你好',p:'你好吗？',t:'¿Cómo estás?',c:'#e03131'},
+{n:'Latín',g:'Salve',p:'Quid agis?',t:'¿Cómo estás?',c:'#9c6b1a'},
+{n:'Alemán',g:'Hallo',p:'Wie geht’s?',t:'¿Cómo estás?',c:'#2b2f4a'},
+{n:'Coreano',g:'안녕',p:'잘 지내요?',t:'¿Cómo estás?',c:'#e64980'},
+{n:'Hebreo',g:'שלום',p:'מה שלומך?',t:'¿Cómo estás?',c:'#1c7ed6'},
+{n:'Árabe',g:'مرحبا',p:'كيف حالك؟',t:'¿Cómo estás?',c:'#0b7285'}];
+const NIV=['Nivel 1 · Básico','Nivel 2 · Consolidación','Nivel 3 · Perfeccionamiento','Nivel 4 · Especialización','Nivel 5 · Superior'];
+const TIP=['Regular','Intensivo','Trimestral','Preparación de examen'],DIA=['Lunes y viernes','Martes y jueves','Sábados'],MOD=['Presencial','Online'];
+const CUR=ID.flatMap((d,i)=>[0,1,2].map(k=>({i:d.n,n:NIV[(i+k*2)%5],t:TIP[(i+k)%4],d:DIA[(i+k)%3],m:MOD[(i+k)%2],c:d.c})));
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titular letra por letra
+let k=0;document.querySelectorAll('[data-split]').forEach(w=>{w.setAttribute('aria-hidden','true');w.innerHTML=[...w.textContent].map(ch=>`<span class="l" style="--i:${k++}">${ch===' '?'&nbsp;':ch}</span>`).join('')});
+
+// Globos flotantes con parallax
+const pos=[[8,6],[52,2],[26,21],[68,19],[2,40],[44,37],[74,43],[20,62],[58,60],[6,80],[42,82],[72,80]],stage=$('#stage');
+ID.forEach((d,i)=>{const p=document.createElement('div');p.className='p';p.style.cssText=`left:${pos[i][0]}%;top:${pos[i][1]}%`;p.dataset.z=(i%4+1)*7;
+ p.innerHTML=`<button class="bub" style="--c:${d.c};--s:${[1,1.25,.95,1.15][i%4]};--d:${-i*.7}s" aria-label="${d.n}: ${d.g}">${d.g}</button>`;
+ p.firstChild.onclick=()=>{say(i);$('#practica').scrollIntoView({behavior:reduce?'auto':'smooth'})};stage.append(p)});
+const gl=$('#glow');let mx=innerWidth/2,my=innerHeight/2,gx=mx,gy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(reduce)return;const dx=(mx/innerWidth-.5),dy=(my/innerHeight-.5);
+ stage.querySelectorAll('.p').forEach(p=>p.style.transform=`translate(${-dx*p.dataset.z*2}px,${-dy*p.dataset.z*2}px)`)});
+(function loop(){gx+=(mx-gx)*.08;gy+=(my-gy)*.08;gl.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(loop)})();
+
+// Cinta
+$('#track').innerHTML=[...ID,...ID].map(d=>`<span>${d.g}</span><span>${d.n}</span>`).join('');
+
+// Chat
+const chips=$('#chips'),msgs=$('#msgs');let tok=0,cur=0;
+ID.forEach((d,i)=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=d.n;b.onclick=()=>say(i);chips.append(b);
+ $('#fIdioma').add(new Option(d.n,d.n));$('#cIdioma').add(new Option(d.n,d.n))});
+function say(i){cur=i;const d=ID[i],my=++tok;chips.querySelectorAll('.chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===i));msgs.innerHTML='';msgs.style.setProperty('--c',d.c);
+ const rtl=d.n==='Hebreo'||d.n==='Árabe';
+ const dots=()=>{const e=document.createElement('div');e.className='dots';e.innerHTML='<i></i><i></i><i></i>';msgs.append(e);return e};
+ const bub=(t,s)=>{const e=document.createElement('div');e.className='m';e.dir=rtl?'rtl':'ltr';e.innerHTML=t+(s?`<small dir="ltr">${s}</small>`:'');return e};
+ const w=reduce?0:750;let t1=dots();
+ setTimeout(()=>{if(my!==tok)return;t1.replaceWith(bub(d.g,'Significa: Hola'));const t2=dots();
+  setTimeout(()=>{if(my!==tok)return;t2.replaceWith(bub(d.p,'Significa: '+d.t))},w)},w)}
+$('#seeCourses').onclick=()=>{$('#fIdioma').value=ID[cur].n;render();$('#cursos').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+
+// Cursos
+const fI=$('#fIdioma'),fN=$('#fNivel'),fM=$('#fModalidad');NIV.forEach(n=>fN.add(new Option(n,n)));
+function render(){const f=CUR.filter(c=>(!fI.value||c.i===fI.value)&&(!fN.value||c.n===fN.value)&&(!fM.value||c.m===fM.value));
+ $('#results').innerHTML=f.map((c,j)=>`<li style="--c:${c.c};animation-delay:${j*40}ms"><h3>${c.i}</h3><p>${c.n}</p><p>${c.t} · ${c.d}</p><span class="tag">${c.m}</span></li>`).join('');
+ $('#count').textContent=f.length+(f.length===1?' curso disponible':' cursos disponibles');$('#empty').hidden=f.length>0}
+[fI,fN,fM].forEach(s=>s.onchange=render);
+const reset=()=>{fI.value=fN.value=fM.value='';render()};$('#filters').addEventListener('reset',()=>setTimeout(reset));$('#clear').onclick=reset;
+
+// Tema, menú
+const root=document.documentElement;try{const t=localStorage.getItem('tema');if(t)root.dataset.theme=t}catch(e){}
+$('#theme').onclick=()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.setItem('tema',root.dataset.theme)}catch(e){}};
+const bg=$('#burger'),nav=$('#nav');bg.onclick=()=>{bg.setAttribute('aria-expanded',nav.classList.toggle('open'))};nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');bg.setAttribute('aria-expanded',false)}};
+
+// Aparición al hacer scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*80+'ms';io.observe(e)});
+
+// Formulario
+$('#contactForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=$('#formMsg');
+ if(!f.checkValidity()){const b=f.querySelector(':invalid');b.focus();m.className='formmsg wide err';m.textContent='Completá '+b.closest('label').firstChild.textContent.toLowerCase()+' para poder enviar.';return}
+ m.className='formmsg wide ok';m.textContent='¡Gracias! Recibimos tu consulta y te respondemos pronto.';f.reset()});
+$('#year').textContent=new Date().getFullYear();render();say(1);
+</script>
 </body>
 </html>
-
-
-
-
-
